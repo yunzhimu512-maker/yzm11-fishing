@@ -38,3 +38,5 @@ Nine species, each with its own look: bluegill, perch, bass, brown and rainbow t
 ## License
 
 MIT — see [LICENSE](LICENSE).
+[![rank](https://make.fun/badge/best-fishing-game-20261213-1200/yunzkimu512-maker/yzm11-fishing/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200/leaderboard)
+[![reward](https://make.fun/badge/best-fishing-game-20261213-1200/yunzhimu512-maker/yzm11-fishing/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
