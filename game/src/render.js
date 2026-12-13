@@ -47,7 +47,7 @@ export function draw(ctx, world, input, now) {
 
   drawSky(ctx, phase, pal, st.clock);
   drawHorizonPines(ctx, pal);
-  drawWater(ctx, pal, now, cast);
+  drawWater(ctx, pal, now, cast, st.clock);
   drawMist(ctx, pal);
   drawShore(ctx, pal);
   drawDock(ctx, pal, now);
@@ -116,15 +116,15 @@ function drawHorizonPines(ctx, pal) {
   ctx.globalAlpha = 1;
 }
 
-function drawWater(ctx, pal, now, cast) {
+function drawWater(ctx, pal, now, cast, clock) {
   const g = ctx.createLinearGradient(0, FIELD.horizon, 0, FIELD.height);
   g.addColorStop(0, pal.water);
   g.addColorStop(1, pal.waterDeep);
   ctx.fillStyle = g;
   ctx.fillRect(0, FIELD.horizon, FIELD.width, FIELD.height - FIELD.horizon);
 
-  // Sun glint: a soft bright patch under the sun's x.
-  const sun = sunPosition(0);
+  // Sun glint: a soft bright patch under the sun's x, following the sun across the day.
+  const sun = sunPosition(clock);
   const glint = ctx.createLinearGradient(0, FIELD.horizon, 0, FIELD.horizon + 180);
   glint.addColorStop(0, pal.waterShine);
   glint.addColorStop(1, 'rgba(0,0,0,0)');
